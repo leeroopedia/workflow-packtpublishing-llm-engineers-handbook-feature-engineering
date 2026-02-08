@@ -1,0 +1,32 @@
+# Feature Engineering Pipeline Configuration
+# -------------------------------------------
+# Specify author names whose documents should be processed.
+# The pipeline will query all document types (articles, posts, repositories)
+# for each author listed below.
+
+pipeline:
+  name: feature_engineering
+
+parameters:
+  author_full_names:
+    - "Maxime Labonne"
+    - "Paul Iusztin"
+
+# MongoDB connection settings
+mongodb:
+  uri: ${MONGODB_URI:-mongodb://localhost:27017}
+  database: ${MONGODB_DATABASE:-llm_twin}
+
+# Qdrant connection settings
+qdrant:
+  url: ${QDRANT_URL:-http://localhost:6333}
+
+# Embedding model settings
+embedding:
+  model_id: ${EMBEDDING_MODEL_ID:-sentence-transformers/all-MiniLM-L6-v2}
+  device: ${EMBEDDING_DEVICE:-cpu}
+
+# Processing settings
+processing:
+  embedding_batch_size: 10
+  vector_db_batch_size: 4
